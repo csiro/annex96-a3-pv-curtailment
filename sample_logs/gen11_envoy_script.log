@@ -1,0 +1,29 @@
+2026-03-17 14:30:29.090 | INFO     | __main__:<module>:144 - Starting Envoy test 'GEN-11'. Press Ctrl-C to abort...
+2026-03-17 14:30:29.090 | DEBUG    | admin_interface:__init__:18 - Initializing Envoy Admin API interface...
+2026-03-17 14:30:29.100 | INFO     | server_access:init_connection:84 - APIClient base_url: https://admin:8443/, content_type: application/json, headers: {'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Host': 'admin'}, cert: ('.\\tls-termination\\test_certs\\testaggregator.crt', '.\\tls-termination\\test_certs\\testaggregator-unencrypted.key')
+2026-03-17 14:30:29.162 | DEBUG    | server_access:_return_response:20 - GET https://admin:8443/site 200 application/json {"total_count":1,"limit":100,"start":0,"group":null,"after":null,"sites":[{"aggregator_id":1,"site_id":1,"nmi":null,"timezone_id":"Australia/Brisbane","created_time":"2026-03-10T00:40:20.830169Z","changed_time":"2026-03-10T00:40:20.827288Z","lfdi":"5F8A3C7D1E4B9A6C2D0F3E1B7C8D4A9F0B6E2C1D","sfdi":25646319569,"device_category":0,"post_rate_seconds":null,"groups":[],"der_config":null,"der_availability":null,"der_status":null}]}
+2026-03-17 14:30:29.162 | DEBUG    | admin_interface:find_site_from_lfdi:271 - Site found: 5F8A3C7D1E4B9A6C2D0F3E1B7C8D4A9F0B6E2C1D
+2026-03-17 14:30:29.163 | INFO     | test_base:__init__:22 - Initiating test GEN-11...
+2026-03-17 14:30:29.163 | DEBUG    | gen_11_procedure:__init__:22 - Initiating test script GEN-11 for test GEN-11...
+2026-03-17 14:30:29.163 | INFO     | test_base:start:35 - GEN-11 Test started at 2026-03-17T03:30:29+00:00
+Sending initial controls: [{'site_id': 1, 'calculation_log_id': None, 'duration_seconds': 30, 'start_time': '2026-03-17T03:30:29Z', 'export_limit_watts': 2000.0}]
+2026-03-17 14:30:29.183 | DEBUG    | server_access:_return_response:20 - POST https://admin:8443/site_control_group/1/controls 201 application/json null
+2026-03-17 14:30:29.183 | DEBUG    | gen_11_procedure:start:80 - Sending Index 0 controls: [{'site_id': 1, 'calculation_log_id': None, 'duration_seconds': 60, 'start_time': '2026-03-17T03:30:59Z', 'export_limit_watts': 1000.0}]
+2026-03-17 14:30:29.203 | DEBUG    | server_access:_return_response:20 - POST https://admin:8443/site_control_group/1/controls 201 application/json null
+2026-03-17 14:30:29.203 | DEBUG    | gen_11_procedure:start:83 - Send initial controls success:
+2026-03-17 14:30:29.209 | INFO     | __main__:run_test:63 - Starting test update scheduler (Ctrl+C to exit)...
+2026-03-17 14:31:59.001 | DEBUG    | gen_11_procedure:update:98 - Sending Index 1 controls at 90.001675 seconds: [{'site_id': 1, 'calculation_log_id': None, 'duration_seconds': 60, 'start_time': '2026-03-17T03:32:29Z', 'export_limit_watts': 400.0}]
+2026-03-17 14:31:59.054 | DEBUG    | server_access:_return_response:20 - POST https://admin:8443/site_control_group/1/controls 201 application/json null
+2026-03-17 14:31:59.055 | DEBUG    | gen_11_procedure:update:101 - Send Index 2 controls success:
+2026-03-17 14:33:29.001 | DEBUG    | gen_11_procedure:update:98 - Sending Index 2 controls at 180.001008 seconds: [{'site_id': 1, 'calculation_log_id': None, 'duration_seconds': 60, 'start_time': '2026-03-17T03:33:59Z', 'export_limit_watts': 250.0}]
+2026-03-17 14:33:29.066 | DEBUG    | server_access:_return_response:20 - POST https://admin:8443/site_control_group/1/controls 201 application/json null
+2026-03-17 14:33:29.067 | DEBUG    | gen_11_procedure:update:101 - Send Index 3 controls success:
+2026-03-17 14:34:59.002 | DEBUG    | gen_11_procedure:update:98 - Sending Index 3 controls at 270.002011 seconds: [{'site_id': 1, 'calculation_log_id': None, 'duration_seconds': 60, 'start_time': '2026-03-17T03:35:29Z', 'export_limit_watts': 0.0}]
+2026-03-17 14:34:59.096 | DEBUG    | server_access:_return_response:20 - POST https://admin:8443/site_control_group/1/controls 201 application/json null
+2026-03-17 14:34:59.096 | DEBUG    | gen_11_procedure:update:101 - Send Index 4 controls success:
+2026-03-17 14:36:47.000 | INFO     | __main__:run_test:67 - Test stopped by user keyboard interrupt.
+2026-03-17 14:36:47.000 | INFO     | test_base:stop:43 - GEN-11 Test stopped at 2026-03-17T03:36:47+00:00
+2026-03-17 14:36:47.000 | INFO     | __main__:run_test:80 - Getting site readings for the test period...
+2026-03-17 14:36:47.053 | DEBUG    | server_access:_return_response:20 - GET https://admin:8443/site_readings/1/csip_aus_unit/1/period/2026-03-17T03:30:29Z/2026-03-17T03:36:47Z 200 application/json {"total_count":0,"limit":500,"start":0,"site_id":1,"start_time":"2026-03-17T03:30:29Z","end_time":"2026-03-17T03:36:47Z","readings":[]}
+Site readings: []
+2026-03-17 14:36:47.055 | DEBUG    | __main__:run_test:98 - Closing Envoy Admin client...
