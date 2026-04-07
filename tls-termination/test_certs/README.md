@@ -1,0 +1,1 @@
+Store Envoy generated TLS files here.
