@@ -17,7 +17,6 @@ annex96-a3-pv-curtailment/
 ├── controls.py                      # Simple client controls script
 ├── tls-termination                  # Empty directory structure for storing the TLS certificates
     |── test_certs
-├── sample_data/                     # GEN-11 Flexible Exports demo data
 ├── presentation/                    # Presentation slides
 ```
 
